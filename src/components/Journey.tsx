@@ -65,7 +65,6 @@ export function Journey() {
                 From the first token to a working, Turing-complete language running in a browser took five days.
                 Then came strings, arrays, a first look at virtual machines, and a decision to start over.
               </p>
-              <p className="text-faint">Every date here comes from the git log.</p>
             </div>
           </div>
 

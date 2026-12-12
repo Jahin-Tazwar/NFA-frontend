@@ -79,14 +79,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.4, duration: 1 }}
-        className="pointer-events-none absolute right-5 top-20 hidden max-w-[20ch] text-right text-sm leading-snug text-faint md:right-8 md:block"
-      >
-        Move through the letters. Click to scatter them.
-      </motion.p>
     </section>
   );
 }

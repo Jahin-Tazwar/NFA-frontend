@@ -21,28 +21,13 @@ export function Footer() {
       onPointerLeave={() => px.set(0.5)}
     >
       <div className="mx-auto max-w-7xl px-5 pt-20 md:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
-          <p className="max-w-[34ch] text-mute">
-            Built in C. Compiled to WebAssembly. Explained before it was coded.
-          </p>
-          <ul className="space-y-2 text-mute">
+        <ul className="flex flex-wrap gap-x-8 gap-y-2 text-mute">
             <li>
               <a className="transition-colors hover:text-paper" href="https://github.com/Jahin-Tazwar/NFA" target="_blank" rel="noreferrer">
                 Interpreter source
               </a>
             </li>
-            <li>
-              <a className="transition-colors hover:text-paper" href="https://github.com/Jahin-Tazwar/NFA-frontend" target="_blank" rel="noreferrer">
-                Website source
-              </a>
-            </li>
-          </ul>
-          <p className="text-sm text-faint md:text-right">
-            Fonts: Martian Mono and Instrument Sans.
-            <br />
-            Colors: NFA’s own token types.
-          </p>
-        </div>
+        </ul>
       </div>
       <motion.p
         aria-hidden="true"

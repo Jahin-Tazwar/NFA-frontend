@@ -74,7 +74,6 @@ export function Why() {
               />
             ))}
           </blockquote>
-          <figcaption className="mt-5 text-sm text-faint">The golden rule, from the project’s README</figcaption>
         </figure>
       </div>
 

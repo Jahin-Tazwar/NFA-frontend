@@ -166,7 +166,7 @@ export function Playground({ code, setCode, externalLoad }: Props) {
               running={running}
               runId={runId}
               className="flex-1 p-5 lg:max-h-[520px]"
-              emptyText="Press Run, or Ctrl + Enter in the editor."
+              emptyText="Press Run, or Ctrl + Enter in the editor"
             />
             <AnimatePresence>
               {flash && (

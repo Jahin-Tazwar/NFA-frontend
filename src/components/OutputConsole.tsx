@@ -18,7 +18,7 @@ export function statusText(result: RunResult | null, running: boolean) {
   return 'Stopped with an error';
 }
 
-export function OutputConsole({ result, running, runId, className = '', emptyText = 'Output appears here.' }: Props) {
+export function OutputConsole({ result, running, runId, className = '', emptyText = 'Output appears here' }: Props) {
   const reduce = useReducedMotion();
   const lines = result?.lines ?? [];
   // Stagger only short outputs; long ones appear at once so they don't feel slow.
@@ -33,7 +33,7 @@ export function OutputConsole({ result, running, runId, className = '', emptyTex
       aria-busy={running}
     >
       {!result && !running && <p className="text-faint">{emptyText}</p>}
-      {result && lines.length === 0 && <p className="text-faint">The program ran but printed nothing.</p>}
+      {result && lines.length === 0 && <p className="text-faint">The program ran but printed nothing</p>}
       <div key={runId}>
         {lines.map((l, i) => (
           <motion.div

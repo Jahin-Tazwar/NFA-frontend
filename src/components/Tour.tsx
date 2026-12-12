@@ -104,7 +104,7 @@ export function Tour({ onOpenInPlayground }: { onOpenInPlayground: (code: string
                   running={running}
                   runId={runId}
                   className="flex-1 p-4"
-                  emptyText="Scroll here and it runs."
+                  emptyText="Output appears here"
                 />
               </div>
             </div>

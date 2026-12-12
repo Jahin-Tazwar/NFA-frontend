@@ -353,7 +353,7 @@ export function Pipeline() {
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-6 pt-6 md:px-8 md:pb-10 md:pt-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <ScrambleText as="h2" text="How it works" className="display text-[clamp(1.9rem,3.6vw,3.2rem)]" />
-            <p className="text-sm text-mute">One line of code, followed through the interpreter. Keep scrolling.</p>
+            <p className="text-sm text-mute">One line of code, followed through the interpreter</p>
           </div>
 
           {/* Stage rail: the pipeline really is a sequence, so it gets numbers */}
