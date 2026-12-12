@@ -1,6 +1,6 @@
 {
-  "name": "NFA Playground",
-  "description": "Dark-Room Hacker playground for the custom NFA programming language, featuring a Wasm-integrated terminal.",
+  "name": "NFA",
+  "description": "Landing page and playground for NFA, a programming language written from scratch in C and compiled to WebAssembly.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

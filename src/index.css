@@ -1,101 +1,177 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;700&display=swap');
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
-  --font-mono: 'JetBrains Mono', monospace;
-  --color-obsidian: #0a0a0a;
-  --color-obsidian-light: #161616;
-  --color-cyan-glow: #00d4ff;
-  --color-matrix: #33ff00;
+  --font-display: "Martian Mono", ui-monospace, monospace;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+
+  --color-ink: #0e1020;
+  --color-ink-2: #161a30;
+  --color-ink-3: #1f2442;
+  --color-line: #2a3050;
+  --color-paper: #ece9f5;
+  --color-mute: #9296b4;
+  --color-faint: #5d6286;
+
+  /* NFA token colors: the whole palette comes from the language's own token types */
+  --color-kw: #ff7aa8;
+  --color-id: #7cc6ff;
+  --color-num: #ffc861;
+  --color-str: #a6e88e;
+  --color-op: #b8a4ff;
+  --color-err: #ff8a7a;
 }
 
 :root {
-  --bg: #0a0a0a;
-  --cyan: #00d4ff;
-  --green: #33ff00;
-  --border: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-ink);
 }
 
 body {
   margin: 0;
-  padding: 0;
-  background-color: var(--bg);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-num) 35%, transparent);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-num);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+/* Display type: Martian Mono with its width axis as an expressive tool */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 87;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.prose-measure {
+  max-width: 62ch;
+}
+
+.code {
   font-family: var(--font-mono);
-  color: #ffffff;
-  overflow: hidden; /* Prevent body scroll, handle inside app */
+  font-variation-settings: "wdth" 87;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  font-weight: 400;
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+/* Token coloring, shared by every code surface on the page */
+.t-kw { color: var(--color-kw); }
+.t-id { color: var(--color-id); }
+.t-builtin { color: var(--color-id); font-style: italic; }
+.t-num { color: var(--color-num); }
+.t-str { color: var(--color-str); }
+.t-op { color: var(--color-op); }
+.t-punc { color: var(--color-mute); }
+.t-com { color: var(--color-faint); font-style: italic; }
 }
 
-.glow-cyan {
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
-  border-color: rgba(0, 212, 255, 0.4);
+/* Subtle film grain over everything, so the ink never looks like flat #000 */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
 }
 
-.scanlines {
-  position: relative;
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Marquee */
+.marquee-track {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Blinking caret for typed text */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--color-num);
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@layer components {
+/* Editor: highlighted <pre> under a transparent <textarea> */
+.editor-layer {
+  font-family: var(--font-mono);
+  font-variation-settings: "wdth" 87;
+  font-size: 0.875rem;
+  line-height: 1.6rem;
+  tab-size: 2;
+  white-space: pre;
+  padding: 1rem 1.25rem 4rem;
+  margin: 0;
+  border: 0;
   overflow: hidden;
 }
-
-.scanlines::after {
-  content: " ";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-  z-index: 20;
-  background-size: 100% 4px, 3px 100%;
-  pointer-events: none;
+.editor-input {
+  color: transparent;
+  caret-color: var(--color-num);
+  background: transparent;
+  resize: none;
+  outline: none;
+  overflow: auto;
+}
+.editor-input::selection {
+  background: color-mix(in oklab, var(--color-id) 30%, transparent);
+  color: transparent;
+}
 }
 
-.line-numbers {
-  color: #4a4a4a;
-  text-align: right;
-  padding-right: 1rem;
-  user-select: none;
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
 }
 
-.terminal-cursor {
-  display: inline-block;
-  width: 8px;
-  height: 18px;
-  background: var(--green);
-  margin-left: 4px;
-  vertical-align: middle;
-}
-
-.btn-glow {
-  background: rgba(0, 212, 255, 0.15);
-  border: 1px solid var(--cyan);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
-  transition: all 0.3s ease;
-}
-
-.btn-glow:hover {
-  transform: scale(1.05);
-  background: rgba(0, 212, 255, 0.25);
-}
-
-/* Custom Scrollbars */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(10, 10, 10, 0.5);
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.2);
-  border-radius: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.5);
+@media (prefers-reduced-motion: reduce) {
+  .grain::before,
+  .marquee-track,
+  .caret {
+    animation: none;
+  }
 }
