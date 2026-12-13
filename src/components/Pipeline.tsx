@@ -236,7 +236,7 @@ function ValueBadge({ at, label, range, dim, p }: { at: [number, number]; label:
     <motion.div className="absolute left-0 top-0" style={{ x: at[0], y: at[1], opacity }}>
       <motion.div
         style={{ scale }}
-        className="display absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-num px-3.5 py-1 text-[22px] font-bold text-ink shadow-[0_0_40px_rgba(255,200,97,0.35)]"
+        className="display absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-num px-3.5 py-1 text-[22px] font-bold text-ink shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)] ring-4 ring-num/15"
       >
         {label}
       </motion.div>
@@ -345,7 +345,6 @@ export function Pipeline() {
   }, []);
 
   const railScale = useKeyframes(p, [0, 1], [0, 1]);
-  const current = STAGES[stage];
 
   return (
     <section id="pipeline" ref={sectionRef} className="relative h-[620vh]">
@@ -380,22 +379,29 @@ export function Pipeline() {
           </ol>
 
           <div className="mt-6 grid flex-1 gap-6 md:mt-10 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] md:gap-12">
-            <div className="relative min-h-[150px] md:min-h-0" aria-live="polite">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={stage}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <p className="code text-xs text-num">{current.file}</p>
-                  <h3 className="mt-3 text-[clamp(1.25rem,2vw,1.75rem)] font-semibold leading-tight text-paper">
-                    {current.title}
-                  </h3>
-                  <p className="mt-4 max-w-[44ch] leading-relaxed text-mute">{current.text}</p>
-                </motion.div>
-              </AnimatePresence>
+            <div className="relative grid min-h-[150px] md:min-h-0 md:content-center" aria-live="polite">
+              {STAGES.map((s, i) => {
+                const on = i === stage;
+                return (
+                  <div
+                    key={s.name}
+                    aria-hidden={!on}
+                    className="[grid-area:1/1] transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                    style={{
+                      opacity: on ? 1 : 0,
+                      transform: `translateY(${on ? 0 : i < stage ? -12 : 12}px)`,
+                      filter: on ? 'none' : 'blur(4px)',
+                      transitionDelay: on ? '120ms' : '0ms',
+                    }}
+                  >
+                    <p className="code text-xs text-num">{s.file}</p>
+                    <h3 className="mt-3 text-[clamp(1.25rem,2vw,1.75rem)] font-semibold leading-tight text-paper">
+                      {s.title}
+                    </h3>
+                    <p className="mt-4 max-w-[44ch] leading-relaxed text-mute">{s.text}</p>
+                  </div>
+                );
+              })}
             </div>
 
             <div ref={stageBoxRef} className="relative min-h-[240px] flex-1">

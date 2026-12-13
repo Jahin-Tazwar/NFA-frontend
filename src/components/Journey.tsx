@@ -23,11 +23,15 @@ export function Journey() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(0);
+  const [edge, setEdge] = useState(20);
 
   useLayoutEffect(() => {
     const measure = () => {
       const track = trackRef.current;
       if (!track) return;
+      // Line up with the page's max-w-7xl wrap (80rem, px-5 / md:px-8), scrollbar excluded
+      const vw = document.documentElement.clientWidth;
+      setEdge(vw >= 768 ? Math.max(32, (vw - 1280) / 2 + 32) : 20);
       setOverflow(Math.max(0, track.scrollWidth - window.innerWidth));
     };
     measure();
@@ -58,7 +62,7 @@ export function Journey() {
             style={{ scaleX: lineScale }}
           />
 
-          <div className="flex w-[min(88vw,520px)] shrink-0 flex-col pl-5 pr-10 md:pl-8">
+          <div className="flex shrink-0 flex-col pr-10" style={{ paddingLeft: edge, width: `min(${edge + 480}px, 88vw)` }}>
             <ScrambleText as="h2" text="The journey" className="display text-[clamp(1.9rem,3.6vw,3.2rem)]" />
             <div className="mt-[4.5rem] space-y-4 text-lg leading-relaxed text-mute">
               <p>
@@ -99,7 +103,7 @@ export function Journey() {
             </p>
             <div className="relative mt-[2.15rem] h-4">
               <span className="absolute -left-[calc(1.75rem+5px)] top-0 h-[9px] w-[9px] rounded-full bg-paper md:-left-[calc(2.25rem+5px)]">
-                <span className="absolute inset-0 animate-ping rounded-full bg-paper/60 motion-reduce:animate-none" />
+                <span className="absolute -inset-[5px] rounded-full border border-paper/40" />
               </span>
             </div>
             <p className="code mt-1 text-xs text-faint">No deadline</p>

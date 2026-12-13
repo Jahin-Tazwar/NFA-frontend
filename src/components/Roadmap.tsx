@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { ArrowRight, Check, Pause, type LucideIcon } from 'lucide-react';
 import { ScrambleText } from './ScrambleText';
 
 type State = 'done' | 'paused' | 'next';
@@ -16,10 +17,10 @@ const ITEMS: { label: string; note: string; state: State }[] = [
   { label: 'Garbage collection', note: 'Maybe, much later', state: 'paused' },
 ];
 
-const MARK: Record<State, { glyph: string; cls: string; text: string }> = {
-  done: { glyph: '✓', cls: 'text-str border-str/40 bg-str/10', text: 'Done' },
-  next: { glyph: '○', cls: 'text-num border-num/40 bg-num/10', text: 'Next' },
-  paused: { glyph: '‖', cls: 'text-faint border-line', text: 'On hold' },
+const MARK: Record<State, { Icon: LucideIcon; cls: string; text: string }> = {
+  done: { Icon: Check, cls: 'text-str border-str/40 bg-str/10', text: 'Done' },
+  next: { Icon: ArrowRight, cls: 'text-num border-num/40 bg-num/10', text: 'Next' },
+  paused: { Icon: Pause, cls: 'text-faint border-line', text: 'On hold' },
 };
 
 export function Roadmap() {
@@ -48,13 +49,13 @@ export function Roadmap() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-8%' }}
                 transition={{ duration: 0.55, delay: (i % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-start gap-4 border-b border-line/60 py-5"
+                className="flex items-start gap-4 border-b border-line/60 py-5 transition-colors hover:bg-ink-2/40"
               >
                 <span
                   className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border text-sm ${m.cls}`}
                   aria-hidden="true"
                 >
-                  {m.glyph}
+                  <m.Icon size={14} strokeWidth={2} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className={`font-semibold ${it.state === 'paused' ? 'text-mute' : 'text-paper'}`}>{it.label}</p>

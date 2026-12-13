@@ -77,22 +77,26 @@ export function Why() {
         </figure>
       </div>
 
-      <div className="mt-24">
-        <h3 className="text-sm text-mute">The rules I set for myself</h3>
-        <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-28">
+        <h3 className="text-2xl font-semibold text-paper">The rules I set for myself</h3>
+        <ul className="mt-8 border-t border-line">
           {RULES.map((r, i) => (
-            <motion.li
+            <li
               key={r.title}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="group relative bg-ink p-6 transition-colors hover:bg-ink-2"
+              className="group grid gap-2 border-b border-line py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-20"
             >
-              <span className={`block h-1.5 w-8 rounded-full ${RULE_COLORS[i]}`} aria-hidden="true" />
-              <p className="mt-6 font-semibold text-paper">{r.title}</p>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-mute">{r.text}</p>
-            </motion.li>
+              <p
+                className="display flex items-baseline gap-4 text-[clamp(1.15rem,1.9vw,1.6rem)] font-medium leading-snug text-paper"
+                style={{ fontVariationSettings: '"wdth" 80' }}
+              >
+                <span
+                  className={`h-2.5 w-2.5 shrink-0 -translate-y-[0.15em] rounded-[3px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left group-hover:scale-x-[2.2] ${RULE_COLORS[i]}`}
+                  aria-hidden="true"
+                />
+                {r.title}
+              </p>
+              <p className="max-w-[52ch] leading-relaxed text-mute md:pt-1">{r.text}</p>
+            </li>
           ))}
         </ul>
       </div>
